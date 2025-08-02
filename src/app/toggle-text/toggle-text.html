@@ -1,0 +1,4 @@
+<toggle-switch [title]="title" (onToggle)="onToggle($event)" [ngModel]="toggleInput" />
+<div class="mb-6 mt-4">
+  <input type="text" class="input-form" [disabled]="toggleInput === 'Off'" (input)="onInput($event)" [value]="value.input" />
+</div>

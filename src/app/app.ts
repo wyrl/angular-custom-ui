@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { ToggleSwitch } from './toggle-switch/toggle-switch';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { SpywareForm as AppSpywareForm } from './spyware-form/spyware-form';
 
 
 interface SpywareForm{
@@ -17,7 +18,7 @@ interface SpywareForm{
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ToggleSwitch, CommonModule, FormsModule],
+  imports: [RouterOutlet, AppSpywareForm, CommonModule, FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

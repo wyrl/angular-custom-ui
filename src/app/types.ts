@@ -1,0 +1,1 @@
+export type Verdict = 'safe' | 'unsafe' | 'unknown';

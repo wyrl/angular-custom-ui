@@ -1,10 +1,10 @@
-import { Component, forwardRef, Input } from '@angular/core';
+import { Component, EventEmitter, forwardRef, Input, Output } from '@angular/core';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 
 @Component({
   selector: 'toggle-switch',
   templateUrl: './toggle-switch.html',
-  styleUrl: './toggle-switch.scss',
+  styleUrl: './toggle-switch.css',
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -15,10 +15,13 @@ import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 })
 export class ToggleSwitch implements ControlValueAccessor {
   @Input() title = '';
+  @Output() onToggle = new EventEmitter<'On' | 'Off'>();
   value: 'On' | 'Off' = 'Off';
   disabled = false;
 
-  onChange = (value: 'On' | 'Off') => {};
+  onChange = (value: 'On' | 'Off') => {
+    this.onToggle.emit(value);
+  };
   onTouched = () => {};
 
   writeValue(value: 'On' | 'Off'): void {
@@ -41,6 +44,7 @@ export class ToggleSwitch implements ControlValueAccessor {
     if (this.disabled) return;
     this.value = this.value === 'On' ? 'Off' : 'On';
     this.onChange(this.value);
+    this.onToggle.emit(this.value);
     this.onTouched();
   }
 }
