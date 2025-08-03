@@ -13,8 +13,8 @@ export class Spyware {
     this.name = { input: '', enabled: true };
     this.verdict = 'unknown';
     this.analysis = { input: '', enabled: true };
-    this.screenshots = { input: [], enabled: true };
-    this.dataTypes = { input: [], enabled: true };
+    this.screenshots = { input: '', enabled: true };
+    this.dataTypes = { input: [] as string[], enabled: true };
     this.summary = { input: '', enabled: true };
   }
 
@@ -22,12 +22,16 @@ export class Spyware {
     return this.name.enabled ? this.name.input : 'N/A';
   }
 
+  public getVerdict(): String{
+    return this.verdict.charAt(0).toUpperCase() + this.verdict.slice(1);
+  }
+
   public getAnalysis() {
     return this.analysis.enabled ? this.analysis.input : 'N/A';
   }
 
   public getScreenshots() {
-    return this.screenshots.enabled ? this.screenshots.input.join(', ') : 'N/A';
+    return this.screenshots.enabled ? this.screenshots.input : 'N/A';
   }
 
   public getDataTypes() {
@@ -39,7 +43,7 @@ export class Spyware {
 
   public toString(): string {
     return `Name: ${this.getName()}
-Verdict: ${this.verdict}
+Verdict: ${this.getVerdict()}
 Analysis: ${this.getAnalysis()}
 Screenshots: ${this.getScreenshots()}
 Data Types: ${this.getDataTypes()}

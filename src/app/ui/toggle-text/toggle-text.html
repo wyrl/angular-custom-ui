@@ -1,0 +1,13 @@
+<toggle-container
+  [title]="title"
+  [toggleInput]="toggleInput"
+  (onToggle)="onToggle($event)"
+>
+  <input
+    type="text"
+    class="input-form"
+    [disabled]="toggleInput === 'Off'"
+    (input)="onInput($event)"
+    [value]="value?.input"
+  />
+</toggle-container>
