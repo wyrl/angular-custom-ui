@@ -1,0 +1,19 @@
+<toggle-container
+  [title]="title"
+  [toggleInput]="toggleInput"
+  (onToggle)="onToggle($event)"
+>
+  <div class="flex gap-2">
+    @for (item of checkboxes; track $index) {
+    <label>
+      <input
+        type="checkbox"
+        [disabled]="toggleInput === 'Off'"
+        (change)="onCheckboxChange($event, item)"
+        [checked]="checkExists(item)"
+      />
+      {{ item.value }}
+    </label>
+    }
+  </div>
+</toggle-container>
